@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كل سنة وإنتي ملك ♥️</title>
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-ice: #f4fbff;
+      --sky-light: #e3f4fc;
+      --sky-main: #bde5f8;
+      --sky-deep: #7ec4ea;
+      --ink-dark: #1d3b52;
+      --ink-muted: #537691;
+      --card-glass: rgba(255, 255, 255, 0.88);
+      --border-soft: rgba(126, 196, 234, 0.45);
+      --shadow-dreamy: 0 18px 45px rgba(84, 154, 196, 0.18);
+      --font-main: system-ui, -apple-system, "Segoe UI", "Noto Naskh Arabic", "Cairo", Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-main);
+      color: var(--ink-dark);
+      background: linear-gradient(175deg, var(--bg-white) 0%, var(--bg-ice) 48%, var(--sky-light) 100%);
+      overflow-x: hidden;
+      direction: rtl;
+      text-align: right;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 20px 14px 42px;
+    }
+
+    /* Dreamy Sky Layer */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.65;
+      background: radial-gradient(circle, var(--sky-main), transparent 70%);
+    }
+
+    .glow-orb.one {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      right: -60px;
+    }
+
+    .glow-orb.two {
+      width: 360px;
+      height: 360px;
+      bottom: -100px;
+      left: -80px;
+      background: radial-gradient(circle, #d6effc, transparent 70%);
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(138, 198, 232, 0.22);
+      animation: driftCloud linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+    }
+
+    .cloud.c1 {
+      width: 120px;
+      height: 38px;
+      top: 11%;
+      right: -140px;
+      animation-duration: 46s;
+    }
+    .cloud.c1::before {
+      width: 54px;
+      height: 54px;
+      top: -24px;
+      right: 18px;
+    }
+    .cloud.c1::after {
+      width: 40px;
+      height: 40px;
+      top: -16px;
+      right: 54px;
+    }
+
+    .cloud.c2 {
+      width: 150px;
+      height: 44px;
+      top: 28%;
+      right: -180px;
+      opacity: 0.72;
+      animation-duration: 62s;
+      animation-delay: -18s;
+    }
+    .cloud.c2::before {
+      width: 64px;
+      height: 64px;
+      top: -28px;
+      right: 24px;
+    }
+    .cloud.c2::after {
+      width: 48px;
+      height: 48px;
+      top: -20px;
+      right: 68px;
+    }
+
+    .cloud.c3 {
+      width: 110px;
+      height: 34px;
+      bottom: 16%;
+      right: -130px;
+      opacity: 0.68;
+      animation-duration: 54s;
+      animation-delay: -31s;
+    }
+    .cloud.c3::before {
+      width: 48px;
+      height: 48px;
+      top: -20px;
+      right: 16px;
+    }
+    .cloud.c3::after {
+      width: 36px;
+      height: 36px;
+      top: -14px;
+      right: 48px;
+    }
+
+    .star-sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(126, 196, 234, 0.95);
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+
+    .rising-particle {
+      position: absolute;
+      bottom: -20px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(155, 214, 244, 0.75);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-100vw - 240px)); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-105vh) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(96, 173, 219, 0.28); }
+      50% { box-shadow: 0 14px 36px rgba(96, 173, 219, 0.45); }
+    }
+
+    /* Top Audio Bar */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 30;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      color: var(--ink-dark);
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(95, 165, 208, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.96);
+    }
+
+    .audio-btn.active {
+      background: linear-gradient(135deg, #dff3fd, #ffffff);
+      border-color: var(--sky-deep);
+    }
+
+    /* Main App Container */
+    .stage-wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .scene {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .scene.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Scene 1: Envelope */
+    .envelope-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+      padding: 12px 4px;
+    }
+
+    .scene-hint {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.72);
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(350px, 90vw);
+      height: 230px;
+      margin-top: 8px;
+      perspective: 1100px;
+      cursor: pointer;
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #dff2fc 0%, #bde5f8 100%);
+      border-radius: 18px;
+      border: 1.5px solid rgba(126, 196, 234, 0.65);
+      box-shadow: var(--shadow-dreamy);
+    }
+
+    .letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 18px;
+      height: 180px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid rgba(189, 229, 248, 0.8);
+      box-shadow: 0 6px 20px rgba(84, 154, 196, 0.12);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .envelope-box.opened .letter-peek {
+      transform: translateY(-48px);
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 18px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 128px;
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(172deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a8def8, #6cb9e4);
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(72, 148, 194, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope-box.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.6);
+    }
+
+    .calligraphy-name {
+      position: absolute;
+      bottom: 22px;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #163750;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      display: none;
+      width: 100%;
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-dreamy);
+      text-align: center;
+      animation: fadeSlideUp 0.65s ease forwards;
+    }
+
+    .welcome-card.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-title {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .welcome-text {
+      margin: 0 0 20px;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--ink-muted);
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #8fd0f2 0%, #65b5e2 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(82, 162, 208, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(82, 162, 208, 0.4);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Scene 2: Magical Key */
+    .key-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      padding: 16px 8px;
+    }
+
+    .key-card {
+      width: 100%;
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 32px 22px;
+      box-shadow: var(--shadow-dreamy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .magical-key-wrap {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(189, 229, 248, 0.55) 0%, rgba(255, 255, 255, 0.2) 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: gentleFloat 3.8s ease-in-out infinite, softPulse 3.2s ease-in-out infinite;
+      transition: transform 0.35s ease;
+    }
+
+    .magical-key-wrap:hover {
+      transform: scale(1.06);
+    }
+
+    .magical-key-wrap.unlocking {
+      transform: scale(1.25) rotate(-18deg);
+      opacity: 0.4;
+    }
+
+    .key-caption {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--ink-muted);
+      max-width: 460px;
+    }
+
+    /* Scene 3: Hardcover Book Reveal */
+    .cover-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+      padding: 10px 6px;
+    }
+
+    .hardcover-book {
+      position: relative;
+      width: min(340px, 88vw);
+      min-height: 430px;
+      border-radius: 10px 22px 22px 10px;
+      background: linear-gradient(145deg, #d7effc 0%, #bde5f8 52%, #9ad5f3 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        -10px 14px 28px rgba(66, 138, 182, 0.25),
+        inset -6px 0 12px rgba(255, 255, 255, 0.55),
+        inset 14px 0 18px rgba(86, 163, 209, 0.28);
+      padding: 34px 24px 28px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    .book-spine-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 18px;
+      width: 3px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35));
+      border-radius: 999px;
+    }
+
+    .book-page-edges {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: -7px;
+      width: 8px;
+      border-radius: 4px 0 0 4px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 2px,
+        #d8eef9 2px,
+        #d8eef9 4px
+      );
+      box-shadow: -3px 4px 10px rgba(72, 145, 190, 0.18);
+    }
+
+    .cover-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .cover-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: rgba(255, 255, 255, 0.82);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .cover-main-title {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #133148;
+      line-height: 1.45;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
+    }
+
+    .cover-sub {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink-dark);
+      opacity: 0.85;
+    }
+
+    /* Scene 4: Interactive Book Reader */
+    .reader-shell {
+      position: relative;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: var(--shadow-dreamy);
+      overflow: hidden;
+      padding: 22px 18px 26px;
+    }
+
+    @media (min-width: 600px) {
+      .reader-shell {
+        padding: 30px 34px 34px;
+      }
+    }
+
+    .reader-top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(189, 229, 248, 0.7);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #f5fbff;
+      color: var(--ink-dark);
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .ghost-btn:hover:not(:disabled) {
+      background: #e3f4fc;
+    }
+
+    .ghost-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Page Turn Animation */
+    .page-stage {
+      position: relative;
+      min-height: 360px;
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+
+    .page-stage.turning-out {
+      opacity: 0;
+      transform: translateX(-18px) rotateY(-4deg);
+    }
+
+    .page-stage.turning-out.special-turn {
+      transition: opacity 0.68s ease, transform 0.68s ease;
+      transform: translateX(-28px) scale(0.98);
+    }
+
+    .page-stage.turning-in {
+      opacity: 0;
+      transform: translateX(18px) rotateY(4deg);
+    }
+
+    .page-stage.turning-in.special-turn {
+      transition: opacity 0.68s ease, transform 0.68s ease;
+      transform: translateX(28px) scale(0.98);
+    }
+
+    /* Index View */
+    .index-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .index-title {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .index-subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 540px) {
+      .chapters-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(154, 213, 243, 0.65);
+      background: linear-gradient(145deg, #ffffff 0%, #f3faff 100%);
+      color: var(--ink-dark);
+      font-family: var(--font-main);
+      text-align: right;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(96, 168, 210, 0.1);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .chapter-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky-deep);
+      box-shadow: 0 10px 22px rgba(96, 168, 210, 0.18);
+    }
+
+    .chapter-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sky-light);
+      border: 1px solid var(--sky-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .chapter-label {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .chapter-arrow {
+      font-size: 1rem;
+      color: var(--ink-muted);
+    }
+
+    /* Letter Page View */
+    .chapter-banner {
+      position: relative;
+      background: linear-gradient(135deg, #eef9ff 0%, #e1f3fc 100%);
+      border: 1px solid rgba(154, 213, 243, 0.7);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .chapter-motif {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .chapter-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .chapter-heading {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .letter-body {
+      font-size: 1.08rem;
+      line-height: 2.05;
+      color: var(--ink-dark);
+      white-space: pre-line;
+      word-break: break-word;
+      padding: 4px 2px;
+    }
+
+    .prayer-card {
+      margin-top: 26px;
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #f7fcff 0%, #e6f5fd 100%);
+      border: 1.5px solid rgba(126, 196, 234, 0.75);
+      box-shadow: 0 10px 28px rgba(96, 168, 210, 0.16);
+      white-space: pre-line;
+      font-size: 1.05rem;
+      line-height: 2.05;
+      color: #16354c;
+    }
+
+    .prayer-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sky-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .reader-bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(189, 229, 248, 0.7);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dreamy Sky & Clouds Background -->
+  <div class="sky-layer" aria-hidden="true">
+    <div class="glow-orb one"></div>
+    <div class="glow-orb two"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+
+    <div class="star-sparkle" style="top: 9%; left: 16%; animation-delay: 0s;"></div>
+    <div class="star-sparkle" style="top: 18%; left: 74%; animation-delay: 1.1s;"></div>
+    <div class="star-sparkle" style="top: 36%; left: 22%; animation-delay: 2.2s;"></div>
+    <div class="star-sparkle" style="top: 54%; left: 82%; animation-delay: 0.7s;"></div>
+    <div class="star-sparkle" style="top: 72%; left: 14%; animation-delay: 1.9s;"></div>
+    <div class="star-sparkle" style="top: 84%; left: 68%; animation-delay: 2.8s;"></div>
+
+    <div class="rising-particle" style="left: 12%; animation-duration: 12s; animation-delay: 0s;"></div>
+    <div class="rising-particle" style="left: 28%; animation-duration: 15s; animation-delay: -4s; width: 5px; height: 5px;"></div>
+    <div class="rising-particle" style="left: 46%; animation-duration: 13s; animation-delay: -8s;"></div>
+    <div class="rising-particle" style="left: 65%; animation-duration: 16s; animation-delay: -2s; width: 6px; height: 6px;"></div>
+    <div class="rising-particle" style="left: 83%; animation-duration: 14s; animation-delay: -6s; width: 5px; height: 5px;"></div>
+  </div>
+
+  <!-- Optional Ambient Sound Toggle -->
+  <div class="top-bar">
+    <button id="audioToggleBtn" class="audio-btn" type="button" aria-pressed="false">
+      <span id="audioIcon">♪</span>
+      <span id="audioLabel">موسيقى هادئة: متوقفة</span>
+    </button>
+  </div>
+
+  <main class="stage-wrapper">
+    <!-- SCENE 1: Interactive Envelope -->
+    <section id="scene-envelope" class="scene active" aria-label="الظرف التفاعلي">
+      <div class="envelope-scene">
+        <div class="scene-hint">اضغطي على الظرف لفتحه ✉️</div>
+
+        <div id="envelopeBox" class="envelope-box" role="button" tabindex="0" aria-label="افتح الظرف المرسل إلى ملك">
+          <div class="envelope-back"></div>
+
+          <div class="letter-peek">
+            <span style="font-size: 0.95rem; font-weight: 700; color: #264d69;">كل سنة وإنتي ملك ♥️</span
+            >
+          </div>
+
+          <div class="envelope-flap">
+            <svg viewBox="0 0 350 130" width="100%" height="100%" preserveAspectRatio="none">
+              <polygon
+                points="0,0 350,0 175,124"
+                fill="#a9ddf6"
+                stroke="#ffffff"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <div class="envelope-front">
+            <svg viewBox="0 0 350 230" width="100%" height="100%" preserveAspectRatio="none">
+              <polygon points="0,230 175,105 350,230" fill="#cbebfa" stroke="#ffffff" stroke-width="1.5" />
+              <polygon points="0,0 175,115 0,230" fill="#bce4f8" stroke="#ffffff" stroke-width="1.5" />
+              <polygon points="350,0 175,115 350,230" fill="#b3dff6" stroke="#ffffff" stroke-width="1.5" />
+            </svg>
+            <div class="calligraphy-name">ملك</div>
+          </div>
+
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="welcomeCard" class="welcome-card" aria-live="polite">
+          <h1 class="welcome-title">كل سنة وإنتي ملك ♥️</h1>
+          <p class="welcome-text">
+            أهلاً بيكي في الصفحة دي اللي اتعملت مخصوص عشانك في بداية سنة جديدة.. خدي وقتك، وافتحي كل صفحة بهدوء.
+          </p>
+          <button id="toKeyBtn" class="primary-btn" type="button">
+            <span>كمّلي للمفتاح</span>
+            <span>←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: Floating Magical Key -->
+    <section id="scene-key" class="scene" aria-label="المفتاح السحري">
+      <div class="key-scene">
+        <div class="key-card">
+          <div id="magicalKeyBtn" class="magical-key-wrap" role="button" tabindex="0" aria-label="استخدمي المفتاح لفتح الكتاب">
+            <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true">
+              <defs>
+                <linearGradient id="keyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="45%" stop-color="#bce5f9" />
+                  <stop offset="100%" stop-color="#65b4e0" />
+                </linearGradient>
+              </defs>
+              <circle cx="38" cy="60" r="22" fill="none" stroke="url(#keyGrad)" stroke-width="7" />
+              <circle cx="38" cy="60" r="8" fill="none" stroke="#89c9ec" stroke-width="3" />
+              <line x1="60" y1="60" x2="102" y2="60" stroke="url(#keyGrad)" stroke-width="7" stroke-linecap="round" />
+              <line x1="86" y1="60" x2="86" y2="76" stroke="url(#keyGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <line x1="99" y1="60" x2="99" y2="74" stroke="url(#keyGrad)" stroke-width="6.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="key-caption">
+            قدامك مفتاح صغير بيفتح كتاب فيه ٦ رسائل مكتوبين من القلب.. اضغطي على المفتاح عشان يظهر الكتاب.
+          </p>
+          <button id="useKeyBtn" class="primary-btn" type="button">
+            <span>افتحي الكتاب بالمفتاح</span>
+            <span>🗝️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Hardcover Book Reveal -->
+    <section id="scene-cover" class="scene" aria-label="غلاف الكتاب">
+      <div class="cover-scene">
+        <div id="hardcoverBook" class="hardcover-book" role="button" tabindex="0" aria-label="افتحي كتاب كل سنة وإنتي ملك">
+          <div class="book-spine-line" aria-hidden="true"></div>
+          <div class="book-page-edges" aria-hidden="true"></div>
+          <div class="cover-frame">
+            <span class="cover-badge">إهداء خاص • سنة جديدة</span>
+            <h2 class="cover-main-title">كل سنة وإنتي ملك ♥️</h2>
+            <p class="cover-sub">ست رسائل من القلب إلى ملك</p>
+          </div>
+        </div>
+        <button id="openBookBtn" class="primary-btn" type="button">
+          <span>افتحي الكتاب</span>
+          <span>📖</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Interactive Book Reader -->
+    <section id="scene-reader" class="scene" aria-label="قارئ الكتاب التفاعلي">
+      <div class="reader-shell">
+        <div class="reader-top-nav">
+          <button id="backToIndexBtn" class="ghost-btn" type="button">
+            <span>الفهرس</span>
+            <span>☰</span>
+          </button>
+          <span id="pageIndicator" class="page-indicator">الفهرس</span>
+          <button id="restartGiftBtn" class="ghost-btn" type="button" title="العودة للبداية">
+            <span>البداية</span>
+          </button>
+        </div>
+
+        <div id="pageStage" class="page-stage">
+          <!-- Dynamic Content Injected Here -->
+        </div>
+
+        <div id="readerBottomNav" class="reader-bottom-nav" style="display: none;">
+          <button id="prevPageBtn" class="ghost-btn" type="button">
+            <span>→</span>
+            <span>الصفحة السابقة</span>
+          </button>
+          <button id="nextPageBtn" class="primary-btn" type="button">
+            <span>الصفحة التالية</span>
+            <span>←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const BOOK_DATA = [
+        {
+          id: 1,
+          title: "الرسالة الأولى",
+          kicker: "الفصل الأول",
+          motif: "cloud",
+          body: `كل سنة وإنتي ملك ♥️
+
+أنا مش عارف أبدأ الرسالة دي منين، خصوصًا إنها آخر صفحة في الكتاب، وبعد كل الكلام اللي كتبتهولك في الصفحات اللي فاتت حاسس إن لسه جوايا كلام كتير أوي نفسي أقولهولك
+
+بس يمكن أبسط حاجة أبدأ بيها هي إني أقولك إني بحبك زي ما إنتي، بحب طيبتك وحنانك وجمال روحك، وبحب إنك شخصية ممتعة ووجودك بيخلّي أبسط الأوقات أحلى، وبحب ضحكتك اللي تجنن، وبحب فرحتك اللي بالنسبالي تساوي دنيتي كلها`
+        },
+        {
+          id: 2,
+          title: "الرسالة الثانية",
+          kicker: "الفصل الثاني",
+          motif: "star",
+          body: `أنا بحب أشوفك مبسوطة يا ملك، ومش لازم تكون حاجة كبيرة عشان أفرحلك، بالعكس ممكن أبسط تفصيلة في يومك تكون كفاية إنها تخليني مبسوط، ممكن حاجة صغيرة كنتي مستنياها تحصل، أو موقف ضحكك، أو يوم عدى عليكي وكان حلو، كل ده بيفرق معايا، لأني فعلًا بحب أشوف الفرحة في كلامك وأسمعك وإنتي بتحكيلي عن حاجة فرحتك
+
+ومش عايزك في يوم تحسي إنك محتاجة تتغيري عشان تبقي أحسن في عيني، أو إنك لازم تكوني بشكل معين عشان أفضل أحبك، أنا مش طالب منك تبقي مثالية، ولا مستني منك تعملي حاجة عشان تستحقي حبي، أنا بحبك إنتي، بشخصيتك وتفاصيلك وطريقتك، وبكل الحاجات اللي بتخليكي ملك اللي عرفتها وحبيتها`
+        },
+        {
+          id: 3,
+          title: "الرسالة الثالثة",
+          kicker: "الفصل الثالث",
+          motif: "feather",
+          body: `وبحب تفاصيلك العفوية يا ملك، بحب هزارك وحكاياتك وكلامك والحاجات اللي بتحكيهالي حتى لو شايفاها عادية، وبحب المواقف الصغيرة اللي بتحصل بينا والضحك اللي بييجي من غير سبب، يمكن الحاجات دي بالنسبالك بسيطة، بس بالنسبالي هي جزء من الحاجات اللي بتخلّي وجودك مميز في يومي
+
+ونفسي دايمًا تفتكري إنك تستاهلي كل حاجة حلوة، تستاهلي تفرحي وتنجحي وتحققي أحلامك وتعيشي أيام تليق بيكي، ونفسي أشوفك فخورة بنفسك وبكل خطوة بتاخديها، حتى الخطوات الصغيرة اللي ممكن إنتي متديهاش أهمية`
+        },
+        {
+          id: 4,
+          title: "الرسالة الرابعة",
+          kicker: "الفصل الرابع",
+          motif: "heart",
+          body: `وعايزك تفتكري حاجة كمان يا ملك، إنتي إنسانة مش آلة، ومن حقك تتعبي وتغلطي وتضعفي وتاخدي وقتك، مش مطلوب منك تكوني قوية ومثالية طول الوقت، ومش لازم كل يوم يكون عندك طاقة لكل حاجة، عادي تحتاجي ترتاحي وتاخدي وقت لنفسك
+
+وعايزك يا ملك تفتكري إني جنبك لآخر العمر حتى لو بعيد، وإن احنا الاتنين وااااااحد ❤️
+
+وعايزك تعرفي يا ملك إن لو الدنيا كلها وقفت ضدك، هتلاقيني جنبك، هسمعك وأساندك وأحاول أكون عون ليكي على قد ما أقدر، ومش عايزك تحسي إنك لوحدك في أي وقت، وحتى لو في يوم زعلت منك أو حصل بينا خلاف، فأنا مسامحك من قبل أي حاجة ومن غير تفكير، لأن مش كل خلاف يستاهل ننسى عشانه كل الحاجات الحلوة اللي بينا، وأنا دايمًا عايزنا نعرف نتكلم ونتفاهم ونعدّي أي حاجة سوا ❤️`
+        },
+        {
+          id: 5,
+          title: "الرسالة الخامسة",
+          kicker: "الفصل الخامس",
+          motif: "sparkle",
+          body: `وعايزك تعرفي كمان إني هفضل فخور بيكي حتى في الأيام اللي إنتي مش شايفة فيها أي حاجة تستاهلي تفخري بيها، وحتى لو حسيتي إنك متأخرة أو إنك مش بتعملي كفاية، أنا عايزك تعرفي إن كل محاولة وكل خطوة بتاخديها ليها قيمتها، ومش لازم تكوني ناجحة ومحققة كل حاجة عشان أكون فخور بيكي
+
+ومتعتذريش أبدًا عن إنك تعبانة أو مش في أحسن حالاتك، مش لازم تكوني دايمًا جاهزة للكلام أو الضحك أو عندك طاقة لكل حاجة، عادي يكون عندك يوم مش أحسن حاجة، وعادي تحتاجي وقت لنفسك، أنا مش عايزك تحسي إنك لازم تفضلي مبسوطة طول الوقت عشاني
+
+ونفسي حتى بعد سنين طويلة نفضل نحكي لبعض عن تفاصيل يومنا، حتى لو كانت حاجات تافهة جدًا، تحكيلي عن موقف حصل معاكي أو حاجة ضحكتك أو حتى حاجة ضايقتك، ونفضل نشارك بعض التفاصيل الصغيرة دي، لأنها من الحاجات اللي نفسي تفضل موجودة بينا مهما عدّى وقت
+
+ومش عايزك أبدًا تحسي إن احتياجك ليا عبء عليا، أو إنك بتطلبي كتير لما تحتاجي مساعدة أو اهتمام، إحنا مش لازم نكون أقوياء طول الوقت، وكل واحد فينا هيحتاج التاني في أوقات مختلفة، وده طبيعي، وأنا عايزك تحسي إنك تقدري تطلبي مني المساعدة وتتكلمي معايا من غير ما تفكري إنك بتتقلّي عليا
+
+وعايزك تعرفي إن مهما اتغيرت الأيام أو اتغيرت اهتماماتنا وأحلامنا مع الوقت، نفسي نفضل نكتشف بعض ونتعرف على تفاصيل جديدة في بعض، مش لازم نفضل نفس الأشخاص اللي كنا عليهم من أول يوم، المهم نفضل فاهمين بعض ومهتمين نعرف إيه اللي بيفرح التاني وإيه اللي بيشغله`
+        },
+        {
+          id: 6,
+          title: "الرسالة السادسة",
+          kicker: "الفصل السادس • الختام",
+          motif: "crown",
+          body: `ونفسي أكون دايمًا من الناس اللي بتشجعك على أحلامك، حتى لو الطريق ليها طويل أو صعب، وعايزك تجربي وتتعلمي وتوصلي للحاجات اللي نفسك فيها، ومتخليش الخوف يمنعك من المحاولة، وأنا هفضل فرحان بكل خطوة بتاخديها وبكل نجاح تحققيه
+
+ومتنسيش نفسك وسط كل ده يا ملك، خلي عندك وقت للحاجات اللي بتحبيها، وللراحة، وللخروجات والضحك والحاجات اللي بتبسطك، مش كل يوم لازم يكون مليان مسؤوليات وإنجازات، ساعات أحلى حاجة إننا نقضي يوم لطيف وخلاص
+
+وعايزنا نفضل نضحك يا ملك 😂 حتى لما نكبر وتزيد مسؤولياتنا، منبقاش اتنين كل كلامهم عن الشغل والمسؤوليات والمواعيد، نفسي يفضل بينا الهزار والمواقف العشوائية والضحك على أتفه الأسباب، ونفضل نعمل ذكريات جديدة ونفتكر القديمة ونضحك عليها
+
+ومش لازم كل واحد فينا يعبر عن حبه بنفس الطريقة أو في نفس الوقت، المهم نفضل نتعلم نفهم طريقة التاني ونعرف نوصله إحساسنا، ونفضل ندي لبعض الاهتمام والتقدير من غير ما نحول الحب لمسابقة مين عمل أكتر
+
+وعايزك كمان تخلي بالك من نفسك يا ملك، وتهتمي بصحتك وأكلك وأدويتك، ومتهمليش نفسك كده، لأنك مهملة أوي أوي أوي 😂 أنا عايزك دايمًا تكوني بخير وتدي لنفسك حقها من الراحة والاهتمام، ومتنسيش إنك مهمة وإن صحتك تستاهل منك اهتمام، مش عايزك تفضلي مهتمة بكل حاجة وتنسي نفسك في النص ❤️
+
+ويمكن من الحاجات اللي عمري ما هنسى إني ممتن ليها هي الصدفة اللي جمعتنا، من وسط ناس وأيام وحكايات كتير اتقابلنا إحنا، وبقت بينا كل الذكريات والكلام والمواقف دي، وأنا فعلًا سعيد إن الصدفة دي كانت جزء من حكايتي
+
+كل سنة وإنتي مبسوطة يا ملك وكل سنة بتحققي حاجة جديدة نفسك فيها وكل سنة ضحكتك موجودة وفرحتك مكملة ونفضل نحكي لبعض عن تفاصيل أيامنا ونشارك بعض كل حاجة حلوة، ويا رب السنة دي تكون بداية لحاجات كتير جميلة مستنيينها سوا
+
+بحبك يا ملك ♥️`,
+          prayer: `اللهم إن كانت ملك خيرًا لي في ديني ودنياي ومستقبلي فاجعلها من نصيبي واجعلني من نصيبها واكتب لنا أن نجتمع تحت سقف واحد بالحلال على مودة ورحمة وسكينة اللهم ارزقنا يومًا نبدأ فيه حياتنا معًا وقد تحققت أحلامنا واطمأنت قلوبنا واجعلني لها زوجًا صالحًا وسندًا وأمانًا واجعلها لي زوجة صالحة وراحة لقلبي واجعل بيتنا مليئًا بالحب والرضا والبركة ولا تجعل بيننا حزنًا إلا وأعنتنا على تجاوزه ولا خلافًا إلا ووفقتنا لحله واجعلنا دائمًا عونًا لبعضنا على الخير اللهم لا تجعل أمنيتنا مجرد حلم جميل بل اكتب لها أن تصبح واقعًا أجمل مما تخيلنا واجمعنا في الوقت الذي تختاره لنا واجعل نهايتنا بداية حياة لا نفترق فيها إلا على خير ❤️`
+        }
+      ];
+
+      /* Optional Web Audio Synthesizer (Never Autoplays) */
+      const SoundEngine = (() => {
+        let ctx = null;
+        let isAmbientOn = false;
+        let ambientInterval = null;
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              ctx = new AudioCtx();
+            }
+          }
+          if (ctx && ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function playTone(freq, duration, type = "sine", gainVal = 0.04, delay = 0) {
+          if (!isAmbientOn) return;
+          const ac = ensureContext();
+          if (!ac) return;
+
+          const now = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        }
+
+        function playChime() {
+          playTone(523.25, 0.55, "sine", 0.035, 0);
+          playTone(659.25, 0.65, "sine", 0.03, 0.11);
+          playTone(783.99, 0.8, "sine", 0.028, 0.22);
+        }
+
+        function playPageTurn() {
+          playTone(392.0, 0.28, "triangle", 0.025, 0);
+          playTone(493.88, 0.34, "sine", 0.02, 0.06);
+        }
+
+        function startAmbientPad() {
+          const chords = [
+            [261.63, 329.63, 392.0, 493.88],
+            [220.0, 261.63, 329.63, 392.0],
+            [174.61, 220.0, 261.63, 349.23],
+            [196.0, 246.94, 293.66, 392.0]
+          ];
+          let idx = 0;
+
+          const triggerChord = () => {
+            if (!isAmbientOn) return;
+            const chord = chords[idx % chords.length];
+            chord.forEach((f, i) => {
+              playTone(f, 3.4, "sine", 0.016, i * 0.14);
+            });
+            idx++;
+          };
+
+          triggerChord();
+          ambientInterval = setInterval(triggerChord, 3800);
+        }
+
+        function stopAmbientPad() {
+          if (ambientInterval) {
+            clearInterval(ambientInterval);
+            ambientInterval = null;
+          }
+        }
+
+        function toggleAmbient() {
+          isAmbientOn = !isAmbientOn;
+          if (isAmbientOn) {
+            ensureContext();
+            playChime();
+            startAmbientPad();
+          } else {
+            stopAmbientPad();
+          }
+          return isAmbientOn;
+        }
+
+        return {
+          toggleAmbient,
+          playChime,
+          playPageTurn
+        };
+      })();
+
+      /* Scene & Reader State */
+      const scenes = {
+        envelope: document.getElementById("scene-envelope"),
+        key: document.getElementById("scene-key"),
+        cover: document.getElementById("scene-cover"),
+        reader: document.getElementById("scene-reader")
+      };
+
+      const envelopeBox = document.getElementById("envelopeBox");
+      const welcomeCard = document.getElementById("welcomeCard");
+      const toKeyBtn = document.getElementById("toKeyBtn");
+      const magicalKeyBtn = document.getElementById("magicalKeyBtn");
+      const useKeyBtn = document.getElementById("useKeyBtn");
+      const hardcoverBook = document.getElementById("hardcoverBook");
+      const openBookBtn = document.getElementById("openBookBtn");
+
+      const pageStage = document.getElementById("pageStage");
+      const pageIndicator = document.getElementById("pageIndicator");
+      const backToIndexBtn = document.getElementById("backToIndexBtn");
+      const restartGiftBtn = document.getElementById("restartGiftBtn");
+      const readerBottomNav = document.getElementById("readerBottomNav");
+      const prevPageBtn = document.getElementById("prevPageBtn");
+      const nextPageBtn = document.getElementById("nextPageBtn");
+
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioLabel = document.getElementById("audioLabel");
+
+      // null = Index page, 0..5 = Chapter index
+      let currentChapterIndex = null;
+      let isTransitioning = false;
+      let envelopeOpened = false;
+
+      function switchScene(targetKey) {
+        Object.keys(scenes).forEach((key) => {
+          const el = scenes[key];
+          if (key === targetKey) {
+            el.style.display = "block";
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                el.classList.add("active");
+              });
+            });
+          } else {
+            el.classList.remove("active");
+            setTimeout(() => {
+              if (!el.classList.contains("active")) {
+                el.style.display = "none";
+              }
+            }, 350);
+          }
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        envelopeBox.classList.add("opened");
+        SoundEngine.playChime();
+        setTimeout(() => {
+          welcomeCard.classList.add("visible");
+        }, 420);
+      }
+
+      function renderMotif(type) {
+        if (type === "cloud") {
+          return `<svg class="chapter-motif" width="64" height="44" viewBox="0 0 64 44" fill="#65b4e0"><path d="M16 38h34a11 11 0 0 0 1.4-21.9A15 15 0 0 0 22.3 12a12 12 0 0 0-6.3 26z"/></svg>`;
+        }
+        if (type === "star") {
+          return `<svg class="chapter-motif" width="54" height="54" viewBox="0 0 24 24" fill="#65b4e0"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.6 5.8 21l1.2-7-5-4.8 7.1-.9L12 2z"/></svg>`;
+        }
+        if (type === "feather") {
+          return `<svg class="chapter-motif" width="56" height="56" viewBox="0 0 24 24" fill="#65b4e0"><path d="M20.2 3.8c-4.7 0-9.6 2.5-12.5 7.4L4 18l2 2 2.2-2.2c4.9-2.9 7.4-7.8 7.4-12.5 0-1 .7-1.5 1.6-1.5h3z"/></svg>`;
+        }
+        if (type === "heart") {
+          return `<svg class="chapter-motif" width="56" height="56" viewBox="0 0 24 24" fill="#65b4e0"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        }
+        if (type === "sparkle") {
+          return `<svg class="chapter-motif" width="56" height="56" viewBox="0 0 24 24" fill="#65b4e0"><path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4L12 1z"/></svg>`;
+        }
+        return `<svg class="chapter-motif" width="58" height="58" viewBox="0 0 24 24" fill="#65b4e0"><path d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
+      }
+
+      function buildPageHTML(chapterIdx) {
+        if (chapterIdx === null) {
+          return `
+            <div class="index-header">
+              <h2 class="index-title">فهرس الرسائل الست</h2>
+              <p class="index-subtitle">اختاري أي رسالة تبدأي بيها أو ابدئي من الرسالة الأولى</p>
+            </div>
+            <div class="chapters-grid">
+              ${BOOK_DATA.map((ch, i) => `
+                <button class="chapter-item" type="button" data-chapter-index="${i}">
+                  <span class="chapter-num">${ch.id}</span>
+                  <span class="chapter-label">${ch.title}</span>
+                  <span class="chapter-arrow">←</span>
+                </button>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        const ch = BOOK_DATA[chapterIdx];
+        const prayerBlock = ch.prayer
+          ? `<div class="prayer-card"><span class="prayer-badge">دعاء من القلب 🤍</span>\n${ch.prayer}</div>`
+          : "";
+
+        return `
+          <div class="chapter-banner">
+            ${renderMotif(ch.motif)}
+            <div class="chapter-kicker">${ch.kicker}</div>
+            <h2 class="chapter-heading">${ch.title}</h2>
+          </div>
+          <div class="letter-body">${ch.body}</div>
+          ${prayerBlock}
+        `;
+      }
+
+      function updateNavControls() {
+        if (currentChapterIndex === null) {
+          pageIndicator.textContent = "الفهرس • ٦ رسائل";
+          readerBottomNav.style.display = "none";
+          backToIndexBtn.disabled = true;
+        } else {
+          pageIndicator.textContent = `${BOOK_DATA[currentChapterIndex].title} (${currentChapterIndex + 1} من 6)`;
+          readerBottomNav.style.display = "flex";
+          backToIndexBtn.disabled = false;
+
+          prevPageBtn.disabled = currentChapterIndex === 0;
+          if (currentChapterIndex === BOOK_DATA.length - 1) {
+            nextPageBtn.innerHTML = `<span>العودة للفهرس</span><span>☰</span>`;
+          } else {
+            nextPageBtn.innerHTML = `<span>الصفحة التالية</span><span>←</span>`;
+          }
+        }
+      }
+
+      function navigateToPage(targetIdx) {
+        if (isTransitioning || targetIdx === currentChapterIndex) return;
+        isTransitioning = true;
+
+        const involvesChapterSix =
+          currentChapterIndex === 5 || targetIdx === 5;
+        const turnDuration = involvesChapterSix ? 680 : 350;
+
+        if (involvesChapterSix) {
+          pageStage.classList.add("special-turn");
+        } else {
+          pageStage.classList.remove("special-turn");
+        }
+
+        SoundEngine.playPageTurn();
+        pageStage.classList.add("turning-out");
+
+        setTimeout(() => {
+          currentChapterIndex = targetIdx;
+          pageStage.innerHTML = buildPageHTML(currentChapterIndex);
+          updateNavControls();
+
+          // Attach click listeners to index items if on index
+          if (currentChapterIndex === null) {
+            const buttons = pageStage.querySelectorAll("[data-chapter-index]");
+            buttons.forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const idx = parseInt(btn.getAttribute("data-chapter-index"), 10);
+                navigateToPage(idx);
+              });
+            });
+          }
+
+          pageStage.classList.remove("turning-out");
+          pageStage.classList.add("turning-in");
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              pageStage.classList.remove("turning-in");
+            });
+          });
+
+          setTimeout(() => {
+            pageStage.classList.remove("special-turn");
+            isTransitioning = false;
+          }, turnDuration);
+        }, turnDuration);
+      }
+
+      function triggerUnlockKey() {
+        magicalKeyBtn.classList.add("unlocking");
+        SoundEngine.playChime();
+        setTimeout(() => {
+          magicalKeyBtn.classList.remove("unlocking");
+          switchScene("cover");
+        }, 420);
+      }
+
+      function enterBookReader() {
+        SoundEngine.playPageTurn();
+        currentChapterIndex = null;
+        pageStage.innerHTML = buildPageHTML(null);
+        updateNavControls();
+
+        const buttons = pageStage.querySelectorAll("[data-chapter-index]");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-chapter-index"), 10);
+            navigateToPage(idx);
+          });
+        });
+
+        switchScene("reader");
+      }
+
+      /* Event Bindings */
+      envelopeBox.addEventListener("click", openEnvelope);
+      envelopeBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      toKeyBtn.addEventListener("click", () => {
+        SoundEngine.playPageTurn();
+        switchScene("key");
+      });
+
+      magicalKeyBtn.addEventListener("click", triggerUnlockKey);
+      magicalKeyBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerUnlockKey();
+        }
+      });
+      useKeyBtn.addEventListener("click", triggerUnlockKey);
+
+      hardcoverBook.addEventListener("click", enterBookReader);
+      hardcoverBook.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          enterBookReader();
+        }
+      });
+      openBookBtn.addEventListener("click", enterBookReader);
+
+      backToIndexBtn.addEventListener("click", () => {
+        navigateToPage(null);
+      });
+
+      prevPageBtn.addEventListener("click", () => {
+        if (currentChapterIndex !== null && currentChapterIndex > 0) {
+          navigateToPage(currentChapterIndex - 1);
+        }
+      });
+
+      nextPageBtn.addEventListener("click", () => {
+        if (currentChapterIndex !== null) {
+          if (currentChapterIndex < BOOK_DATA.length - 1) {
+            navigateToPage(currentChapterIndex + 1);
+          } else {
+            navigateToPage(null);
+          }
+        }
+      });
+
+      restartGiftBtn.addEventListener("click", () => {
+        envelopeOpened = false;
+        envelopeBox.classList.remove("opened");
+        welcomeCard.classList.remove("visible");
+        currentChapterIndex = null;
+        switchScene("envelope");
+      });
+
+      audioToggleBtn.addEventListener("click", () => {
+        const active = SoundEngine.toggleAmbient();
+        audioToggleBtn.classList.toggle("active", active);
+        audioToggleBtn.setAttribute("aria-pressed", String(active));
+        audioLabel.textContent = active ? "موسيقى هادئة: شغالة" : "موسيقى هادئة: متوقفة";
+      });
+    })();
+  </script>
+</body>
+</html>
