@@ -212,6 +212,7 @@
       width: 100%;
       max-width: 720px;
       margin: auto;
+      perspective: 1800px;
     }
 
     .scene {
@@ -569,11 +570,14 @@
     .reader-shell {
       position: relative;
       width: 100%;
-      background: rgba(255, 255, 255, 0.93);
+      background:
+        linear-gradient(to left, rgba(189, 229, 248, 0.18), rgba(255, 255, 255, 0.96) 14%, rgba(255, 255, 255, 0.96) 88%, rgba(126, 196, 234, 0.2));
       backdrop-filter: blur(16px);
       border: 1.5px solid var(--border-soft);
       border-radius: 26px;
-      box-shadow: var(--shadow-dreamy);
+      box-shadow:
+        var(--shadow-dreamy),
+        inset -10px 0 22px rgba(126, 196, 234, 0.14);
       overflow: hidden;
       padding: 22px 18px 26px;
     }
@@ -626,31 +630,143 @@
       color: var(--ink-muted);
     }
 
-    /* Page Turn Animation */
+    /* Realistic Physical Page-Turning Animation */
     .page-stage {
       position: relative;
       min-height: 360px;
-      transition: opacity 0.36s ease, transform 0.36s ease;
+      transform-style: preserve-3d;
+      transform-origin: right center;
+      transition: transform 0.52s cubic-bezier(0.22, 0.8, 0.28, 1), opacity 0.42s ease, box-shadow 0.52s ease;
     }
 
     .page-stage.turning-out {
-      opacity: 0;
-      transform: translateX(-18px) rotateY(-4deg);
+      opacity: 0.15;
+      transform: rotateY(46deg) skewY(2.2deg) translateX(18px) scale(0.985);
+      box-shadow: -18px 16px 32px rgba(29, 59, 82, 0.16);
     }
 
     .page-stage.turning-out.special-turn {
-      transition: opacity 0.68s ease, transform 0.68s ease;
-      transform: translateX(-28px) scale(0.98);
+      transition: transform 0.8s cubic-bezier(0.2, 0.82, 0.25, 1), opacity 0.65s ease, box-shadow 0.8s ease;
+      transform: rotateY(68deg) skewY(3deg) translateX(26px) scale(0.975);
+      box-shadow: -24px 20px 38px rgba(29, 59, 82, 0.22);
     }
 
     .page-stage.turning-in {
-      opacity: 0;
-      transform: translateX(18px) rotateY(4deg);
+      opacity: 0.15;
+      transform: rotateY(-46deg) skewY(-2.2deg) translateX(-18px) scale(0.985);
+      box-shadow: 18px 16px 32px rgba(29, 59, 82, 0.14);
     }
 
     .page-stage.turning-in.special-turn {
-      transition: opacity 0.68s ease, transform 0.68s ease;
-      transform: translateX(28px) scale(0.98);
+      transition: transform 0.8s cubic-bezier(0.2, 0.82, 0.25, 1), opacity 0.65s ease, box-shadow 0.8s ease;
+      transform: rotateY(-68deg) skewY(-3deg) translateX(-26px) scale(0.975);
+      box-shadow: 24px 20px 38px rgba(29, 59, 82, 0.2);
+    }
+
+    /* Photo Story Pages ("حكايتنا عبر الزمن") */
+    .story-time-card {
+      background: linear-gradient(165deg, #ffffff 0%, #f7fcff 65%, #edf8fe 100%);
+      border: 1px solid rgba(154, 213, 243, 0.72);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow:
+        0 12px 28px rgba(84, 154, 196, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    @media (min-width: 600px) {
+      .story-time-card {
+        padding: 26px 24px;
+      }
+    }
+
+    .story-time-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .story-time-kicker {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--sky-light);
+      border: 1px solid var(--border-soft);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .story-time-title {
+      margin: 0;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.45;
+    }
+
+    .side-by-side-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 540px) {
+      .side-by-side-grid {
+        gap: 22px;
+      }
+    }
+
+    .story-photo-frame {
+      background: #ffffff;
+      border: 1px solid rgba(154, 213, 243, 0.78);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 8px 20px rgba(84, 154, 196, 0.11);
+      text-align: center;
+    }
+
+    .story-photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 13px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #f3faff 0%, #dff2fc 100%);
+      border: 1.5px dashed rgba(126, 196, 234, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .story-photo-caption {
+      margin-top: 9px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .story-narrative-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(154, 213, 243, 0.7);
+      border-right: 4px solid var(--sky-deep);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1.04rem;
+      line-height: 1.98;
+      color: var(--ink-dark);
+      text-align: center;
+      white-space: pre-line;
+      box-shadow: 0 6px 18px rgba(84, 154, 196, 0.08);
     }
 
     /* Index View */
@@ -895,7 +1011,7 @@
             </svg>
           </div>
           <p class="key-caption">
-            قدامك مفتاح صغير بيفتح كتاب فيه ٦ رسائل مكتوبين من القلب.. اضغطي على المفتاح عشان يظهر الكتاب.
+            قدامك مفتاح صغير بيفتح كتاب فيه حكايتنا و٦ رسائل مكتوبين من القلب.. اضغطي على المفتاح عشان يظهر الكتاب.
           </p>
           <button id="useKeyBtn" class="primary-btn" type="button">
             <span>افتحي الكتاب بالمفتاح</span>
@@ -914,7 +1030,7 @@
           <div class="cover-frame">
             <span class="cover-badge">إهداء خاص • سنة جديدة</span>
             <h2 class="cover-main-title">كل سنة وإنتي ملك ♥️</h2>
-            <p class="cover-sub">ست رسائل من القلب إلى ملك</p>
+            <p class="cover-sub">حكايتنا عبر الزمن وست رسائل من القلب إلى ملك</p>
           </div>
         </div>
         <button id="openBookBtn" class="primary-btn" type="button">
@@ -932,7 +1048,7 @@
             <span>الفهرس</span>
             <span>☰</span>
           </button>
-          <span id="pageIndicator" class="page-indicator">الفهرس</span>
+          <span id="pageIndicator" class="page-indicator">حكايتنا عبر الزمن</span>
           <button id="restartGiftBtn" class="ghost-btn" type="button" title="العودة للبداية">
             <span>البداية</span>
           </button>
@@ -948,7 +1064,7 @@
             <span>الصفحة السابقة</span>
           </button>
           <button id="nextPageBtn" class="primary-btn" type="button">
-            <span>الصفحة التالية</span>
+            <span>اقلبي الصفحة</span>
             <span>←</span>
           </button>
         </div>
@@ -959,6 +1075,46 @@
   <script>
     (function () {
       "use strict";
+
+      const STORY_TIME_PAGES = [
+        {
+          id: "childhood",
+          kicker: "حكايتنا عبر الزمن • الطفولة",
+          title: "طفولتنا — قبل أن نلتقي",
+          leftPhoto: {
+            src: "yusuf-child.jpg",
+            alt: "صورة يوسف في الطفولة",
+            caption: "يوسف — طفولة"
+          },
+          rightPhoto: {
+            src: "malak-child.jpg",
+            alt: "صورة ملك في الطفولة",
+            caption: "ملك — طفولة"
+          },
+          narrative: `ربما لم نكن نعرف شيئًا عن بعضنا آنذاك
+لم نكن نعرف أن هناك شخصًا ما، في مكان آخر، يكبر مثلنا تمامًا
+لكن يبدو أن بعض الحكايات تُكتب قبل أن نعرف كيف نقرأها
+وكأن القدر كان يخبئ لنا لقاءً لم نكن نعرف موعده ❤️`
+        },
+        {
+          id: "grownup",
+          kicker: "حكايتنا عبر الزمن • عندما كبرنا",
+          title: "عندما كبرنا — حين تقاطعت طرقنا",
+          leftPhoto: {
+            src: "yusuf-now.jpg",
+            alt: "صورة يوسف الحالية",
+            caption: "يوسف — الآن"
+          },
+          rightPhoto: {
+            src: "malak-now.jpg",
+            alt: "صورة ملك الحالية",
+            caption: "ملك — الآن"
+          },
+          narrative: `وكبرت الأيام بنا، حتى التقينا...
+لم نكن نعرف أن لقاءنا سيأتي في وقت نحتاج فيه إلى بعضنا بهذا القدر
+ربما لم يكن لقاؤنا مجرد صدفة جميلة، بل جاء في وقت كان وجود كل منا فيه يعني الكثير للآخر.`
+        }
+      ];
 
       const BOOK_DATA = [
         {
@@ -1201,8 +1357,12 @@
       const prevPageBtn = document.getElementById("prevPageBtn");
       const nextPageBtn = document.getElementById("nextPageBtn");
 
-      // null = Index page, 0..5 = Chapter index
-      let currentChapterIndex = null;
+      /* View state:
+       * { type: "story", index: 0 | 1 }
+       * { type: "index" }
+       * { type: "letter", index: 0..5 }
+       */
+      let currentView = { type: "story", index: 0 };
       let isTransitioning = false;
       let envelopeOpened = false;
 
@@ -1256,8 +1416,42 @@
         return `<svg class="chapter-motif" width="58" height="58" viewBox="0 0 24 24" fill="#65b4e0"><path d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
       }
 
-      function buildPageHTML(chapterIdx) {
-        if (chapterIdx === null) {
+      function buildStoryPageHTML(storyIdx) {
+        const st = STORY_TIME_PAGES[storyIdx];
+        return `
+          <div class="story-time-card">
+            <div class="story-time-header">
+              <span class="story-time-kicker">${st.kicker}</span>
+              <h2 class="story-time-title">${st.title}</h2>
+            </div>
+
+            <div class="side-by-side-grid">
+              <div class="story-photo-frame">
+                <div class="story-photo-box">
+                  <img src="${st.leftPhoto.src}" alt="${st.leftPhoto.alt}" />
+                </div>
+                <div class="story-photo-caption">${st.leftPhoto.caption}</div>
+              </div>
+
+              <div class="story-photo-frame">
+                <div class="story-photo-box">
+                  <img src="${st.rightPhoto.src}" alt="${st.rightPhoto.alt}" />
+                </div>
+                <div class="story-photo-caption">${st.rightPhoto.caption}</div>
+              </div>
+            </div>
+
+            <div class="story-narrative-box">${st.narrative}</div>
+          </div>
+        `;
+      }
+
+      function buildPageHTML(view) {
+        if (view.type === "story") {
+          return buildStoryPageHTML(view.index);
+        }
+
+        if (view.type === "index") {
           return `
             <div class="index-header">
               <h2 class="index-title">فهرس الرسائل الست</h2>
@@ -1275,7 +1469,7 @@
           `;
         }
 
-        const ch = BOOK_DATA[chapterIdx];
+        const ch = BOOK_DATA[view.index];
 
         return `
           <div class="chapter-banner">
@@ -1288,17 +1482,36 @@
       }
 
       function updateNavControls() {
-        if (currentChapterIndex === null) {
-          pageIndicator.textContent = "الفهرس • ٦ رسائل";
-          readerBottomNav.style.display = "none";
-          backToIndexBtn.disabled = true;
-        } else {
-          pageIndicator.textContent = `${BOOK_DATA[currentChapterIndex].title} (${currentChapterIndex + 1} من 6)`;
+        if (currentView.type === "story") {
+          const st = STORY_TIME_PAGES[currentView.index];
+          pageIndicator.textContent = `${st.title} (${currentView.index + 1} من ${STORY_TIME_PAGES.length})`;
           readerBottomNav.style.display = "flex";
           backToIndexBtn.disabled = false;
+          prevPageBtn.disabled = currentView.index === 0;
 
-          prevPageBtn.disabled = currentChapterIndex === 0;
-          if (currentChapterIndex === BOOK_DATA.length - 1) {
+          if (currentView.index === 0) {
+            nextPageBtn.innerHTML = `<span>اقلبي الصفحة</span><span>←</span>`;
+          } else {
+            nextPageBtn.innerHTML = `<span>اقلبي إلى الفهرس والرسائل</span><span>←</span>`;
+          }
+          return;
+        }
+
+        if (currentView.type === "index") {
+          pageIndicator.textContent = "الفهرس • ٦ رسائل";
+          readerBottomNav.style.display = "flex";
+          backToIndexBtn.disabled = true;
+          prevPageBtn.disabled = false;
+          prevPageBtn.innerHTML = `<span>→</span><span>عندما كبرنا</span>`;
+          nextPageBtn.innerHTML = `<span>الرسالة الأولى</span><span>←</span>`;
+        } else {
+          pageIndicator.textContent = `${BOOK_DATA[currentView.index].title} (${currentView.index + 1} من 6)`;
+          readerBottomNav.style.display = "flex";
+          backToIndexBtn.disabled = false;
+          prevPageBtn.disabled = false;
+          prevPageBtn.innerHTML = `<span>→</span><span>الصفحة السابقة</span>`;
+
+          if (currentView.index === BOOK_DATA.length - 1) {
             nextPageBtn.innerHTML = `<span>العودة للفهرس</span><span>☰</span>`;
           } else {
             nextPageBtn.innerHTML = `<span>الصفحة التالية</span><span>←</span>`;
@@ -1306,15 +1519,27 @@
         }
       }
 
-      function navigateToPage(targetIdx) {
-        if (isTransitioning || targetIdx === currentChapterIndex) return;
+      function isSameView(a, b) {
+        return a.type === b.type && (a.index ?? null) === (b.index ?? null);
+      }
+
+      function bindIndexEvents() {
+        const buttons = pageStage.querySelectorAll("[data-chapter-index]");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-chapter-index"), 10);
+            navigateToView({ type: "letter", index: idx }, true);
+          });
+        });
+      }
+
+      function navigateToView(targetView, isSpecialTurn) {
+        if (isTransitioning || isSameView(currentView, targetView)) return;
         isTransitioning = true;
 
-        const involvesChapterSix =
-          currentChapterIndex === 5 || targetIdx === 5;
-        const turnDuration = involvesChapterSix ? 680 : 350;
+        const turnDuration = isSpecialTurn ? 780 : 480;
 
-        if (involvesChapterSix) {
+        if (isSpecialTurn) {
           pageStage.classList.add("special-turn");
         } else {
           pageStage.classList.remove("special-turn");
@@ -1323,18 +1548,12 @@
         pageStage.classList.add("turning-out");
 
         setTimeout(() => {
-          currentChapterIndex = targetIdx;
-          pageStage.innerHTML = buildPageHTML(currentChapterIndex);
+          currentView = targetView;
+          pageStage.innerHTML = buildPageHTML(currentView);
           updateNavControls();
 
-          if (currentChapterIndex === null) {
-            const buttons = pageStage.querySelectorAll("[data-chapter-index]");
-            buttons.forEach((btn) => {
-              btn.addEventListener("click", () => {
-                const idx = parseInt(btn.getAttribute("data-chapter-index"), 10);
-                navigateToPage(idx);
-              });
-            });
+          if (currentView.type === "index") {
+            bindIndexEvents();
           }
 
           pageStage.classList.remove("turning-out");
@@ -1362,18 +1581,9 @@
       }
 
       function enterBookReader() {
-        currentChapterIndex = null;
-        pageStage.innerHTML = buildPageHTML(null);
+        currentView = { type: "story", index: 0 };
+        pageStage.innerHTML = buildPageHTML(currentView);
         updateNavControls();
-
-        const buttons = pageStage.querySelectorAll("[data-chapter-index]");
-        buttons.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = parseInt(btn.getAttribute("data-chapter-index"), 10);
-            navigateToPage(idx);
-          });
-        });
-
         switchScene("reader");
       }
 
@@ -1409,21 +1619,53 @@
       openBookBtn.addEventListener("click", enterBookReader);
 
       backToIndexBtn.addEventListener("click", () => {
-        navigateToPage(null);
+        navigateToView({ type: "index" }, false);
       });
 
       prevPageBtn.addEventListener("click", () => {
-        if (currentChapterIndex !== null && currentChapterIndex > 0) {
-          navigateToPage(currentChapterIndex - 1);
+        if (currentView.type === "story") {
+          if (currentView.index > 0) {
+            navigateToView({ type: "story", index: currentView.index - 1 }, true);
+          }
+          return;
+        }
+
+        if (currentView.type === "index") {
+          navigateToView({ type: "story", index: 1 }, true);
+          return;
+        }
+
+        if (currentView.type === "letter") {
+          if (currentView.index > 0) {
+            const special = currentView.index === 5 || currentView.index - 1 === 5;
+            navigateToView({ type: "letter", index: currentView.index - 1 }, special);
+          } else {
+            navigateToView({ type: "index" }, false);
+          }
         }
       });
 
       nextPageBtn.addEventListener("click", () => {
-        if (currentChapterIndex !== null) {
-          if (currentChapterIndex < BOOK_DATA.length - 1) {
-            navigateToPage(currentChapterIndex + 1);
+        if (currentView.type === "story") {
+          if (currentView.index < STORY_TIME_PAGES.length - 1) {
+            navigateToView({ type: "story", index: currentView.index + 1 }, true);
           } else {
-            navigateToPage(null);
+            navigateToView({ type: "index" }, true);
+          }
+          return;
+        }
+
+        if (currentView.type === "index") {
+          navigateToView({ type: "letter", index: 0 }, false);
+          return;
+        }
+
+        if (currentView.type === "letter") {
+          if (currentView.index < BOOK_DATA.length - 1) {
+            const special = currentView.index === 5 || currentView.index + 1 === 5;
+            navigateToView({ type: "letter", index: currentView.index + 1 }, special);
+          } else {
+            navigateToView({ type: "index" }, true);
           }
         }
       });
@@ -1432,7 +1674,7 @@
         envelopeOpened = false;
         envelopeBox.classList.remove("opened");
         welcomeCard.classList.remove("visible");
-        currentChapterIndex = null;
+        currentView = { type: "story", index: 0 };
         switchScene("envelope");
       });
     })();
